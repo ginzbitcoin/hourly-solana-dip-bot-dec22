@@ -8,7 +8,8 @@
 //    in free fall (3h return >= -1.1%, 1h return > -1%), buy the deepest
 //    volatility-adjusted washouts, up to 4 positions at 24.5% of equity each
 //    (inside the 25% weight cap). Exit at +9% take profit, -5.5% stop loss,
-//    or after 60 bars, whichever comes first. A per-symbol cooldown after an
+//    after 60 bars, or when a rebound that peaked above +6% fades back to
+//    +2.5% (profit lock), whichever comes first. A per-symbol cooldown after an
 //    exit prevents churn re-entry into the same falling asset.
 //    Rationale: on hourly crypto bars, a one-day washout of this size is
 //    usually capitulation rather than information; the rebound over the
@@ -42,6 +43,8 @@ const CONFIRM_3H = -0.011;
 const CONFIRM_1H = -0.01;
 const DIP_TP = 0.09;
 const DIP_SL = -0.055;
+const DIP_TRAIL_ARM = 0.06;
+const DIP_TRAIL_EXIT = 0.025;
 const DIP_HOLD_BARS = 60;
 const COOLDOWN_BARS = 18;
 const MAX_DIP_POSITIONS = 4;
@@ -174,7 +177,11 @@ await runBars({
       const age = seq - meta.entrySeq;
       let exit = false;
       if (meta.kind === 'dip') {
-        exit = gain >= DIP_TP || gain <= DIP_SL || age >= DIP_HOLD_BARS;
+        // Profit lock: a rebound that peaked above 6% and faded back to
+        // 2.5% has likely stalled, so bank it instead of round-tripping
+        // to the stop or the 60-bar time exit.
+        const faded = meta.peakGain >= DIP_TRAIL_ARM && gain <= DIP_TRAIL_EXIT;
+        exit = gain >= DIP_TP || gain <= DIP_SL || age >= DIP_HOLD_BARS || faded;
       } else {
         exit = gain >= 0.04 || gain <= -0.03 || age >= 30 || retAvail(symbol, seq, 12) < 0;
       }
