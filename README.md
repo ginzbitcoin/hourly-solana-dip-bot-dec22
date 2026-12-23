@@ -1,5 +1,9 @@
 # Hourly Solana Dip Bot (Dec 22)
 
+[![make.fun · u-anhtan7d123-hourly-solana-trading-c7512e04](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-c7512e04.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-c7512e04?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-c7512e04)
+[![rank](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-c7512e04/ginzbitcoin/hourly-solana-dip-bot-dec22/rank.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-c7512e04/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-c7512e04)
+[![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-c7512e04/ginzbitcoin/hourly-solana-dip-bot-dec22/reward.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-c7512e04?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-c7512e04)
+
 [![make.fun competition](https://img.shields.io/badge/make.fun-Hourly%20Solana%20Trading%20Bot-blue)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-c7512e04)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Node%2022-3178c6)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
